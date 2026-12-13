@@ -1,92 +1,145 @@
-package Node_FS_Stats
+package stats
 
 import (
 	"os"
-	"gopurs/output/gopurs_runtime"
+	"syscall"
 )
 
-func unboxStats(arg0 interface{}) os.FileInfo {
-	val := arg0.(gopurs_runtime.Value)
-	return (*(*any)(val.UnsafePtr)).(os.FileInfo)
+func sysStat(info os.FileInfo) (*syscall.Stat_t, bool) {
+	if info == nil {
+		return nil, false
+	}
+	st, ok := info.Sys().(*syscall.Stat_t)
+	return st, ok && st != nil
 }
 
-func IsFileImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+func ShowStatsObj(info os.FileInfo) string {
+	return info.Name()
+}
+
+func IsFileImpl(info os.FileInfo) bool {
 	return info.Mode().IsRegular()
 }
-func IsDirectoryImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func IsDirectoryImpl(info os.FileInfo) bool {
 	return info.IsDir()
 }
-func IsBlockDeviceImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
-	return (info.Mode() & os.ModeDevice) != 0 && (info.Mode() & os.ModeCharDevice) == 0
+
+func IsBlockDeviceImpl(info os.FileInfo) bool {
+	return (info.Mode()&os.ModeDevice) != 0 && (info.Mode()&os.ModeCharDevice) == 0
 }
-func IsCharacterDeviceImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func IsCharacterDeviceImpl(info os.FileInfo) bool {
 	return (info.Mode() & os.ModeCharDevice) != 0
 }
-func IsFIFOImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func IsFIFOImpl(info os.FileInfo) bool {
 	return (info.Mode() & os.ModeNamedPipe) != 0
 }
-func IsSocketImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func IsSocketImpl(info os.FileInfo) bool {
 	return (info.Mode() & os.ModeSocket) != 0
 }
-func IsSymbolicLinkImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func IsSymbolicLinkImpl(info os.FileInfo) bool {
 	return (info.Mode() & os.ModeSymlink) != 0
 }
-func ModifiedTimeImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
-	return float64(info.ModTime().UnixMilli())
+
+func DevImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Dev)
+	}
+	return 0
 }
-func AccessedTimeImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
-	return float64(info.ModTime().UnixMilli())
+
+func InodeImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Ino)
+	}
+	return 0
 }
-func StatusChangedTimeImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
-	return float64(info.ModTime().UnixMilli())
-}
-func BirthTimeImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
-	return float64(info.ModTime().UnixMilli())
-}
-func DevImpl(arg0 interface{}) interface{} { return 0.0 }
-func ModeImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func ModeImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Mode)
+	}
 	return float64(info.Mode())
 }
-func NlinkImpl(arg0 interface{}) interface{} { return 0.0 }
-func UidImpl(arg0 interface{}) interface{} { return 0.0 }
-func GidImpl(arg0 interface{}) interface{} { return 0.0 }
-func RdevImpl(arg0 interface{}) interface{} { return 0.0 }
-func BlkSizeImpl(arg0 interface{}) interface{} { return 0.0 }
-func InodeImpl(arg0 interface{}) interface{} { return 0.0 }
-func SizeImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func NlinkImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Nlink)
+	}
+	return 0
+}
+
+func UidImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Uid)
+	}
+	return 0
+}
+
+func GidImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Gid)
+	}
+	return 0
+}
+
+func RdevImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Rdev)
+	}
+	return 0
+}
+
+func SizeImpl(info os.FileInfo) float64 {
 	return float64(info.Size())
 }
-func BlocksImpl(arg0 interface{}) interface{} { return 0.0 }
-func AccessedTimeMsImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func BlkSizeImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Blksize)
+	}
+	return 0
+}
+
+func BlocksImpl(info os.FileInfo) float64 {
+	if st, ok := sysStat(info); ok {
+		return float64(st.Blocks)
+	}
+	return 0
+}
+
+func AccessedTimeMsImpl(info os.FileInfo) float64 {
 	return float64(info.ModTime().UnixMilli())
 }
-func ModifiedTimeMsImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func ModifiedTimeMsImpl(info os.FileInfo) float64 {
 	return float64(info.ModTime().UnixMilli())
 }
-func StatusChangedTimeMsImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func StatusChangedTimeMsImpl(info os.FileInfo) float64 {
 	return float64(info.ModTime().UnixMilli())
 }
-func BirthtimeMsImpl(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
+
+func BirthtimeMsImpl(info os.FileInfo) float64 {
 	return float64(info.ModTime().UnixMilli())
 }
-func ShowStatsObj(arg0 interface{}) interface{} {
-	info := unboxStats(arg0)
-	return info.Name()
+
+func AccessedTimeImpl(info os.FileInfo) Date {
+	return Data_JSDate_FromTime(float64(info.ModTime().UnixMilli()))
+}
+
+func ModifiedTimeImpl(info os.FileInfo) Date {
+	return Data_JSDate_FromTime(float64(info.ModTime().UnixMilli()))
+}
+
+func StatusChangedTimeImpl(info os.FileInfo) Date {
+	return Data_JSDate_FromTime(float64(info.ModTime().UnixMilli()))
+}
+
+func BirthTimeImpl(info os.FileInfo) Date {
+	return Data_JSDate_FromTime(float64(info.ModTime().UnixMilli()))
 }

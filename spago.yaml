@@ -1,1 +1,105 @@
-spago.go.yaml
+package:
+  name: node-fs
+  dependencies:
+    - datetime
+    - effect
+    - either
+    - enums
+    - exceptions
+    - functions
+    - integers
+    - js-date
+    - maybe
+    - node-buffer
+    - node-path
+    - node-streams
+    - nullable
+    - partial
+    - prelude
+    - strings
+    - unsafe-coerce
+  test:
+    main: Test.Main
+    dependencies:
+      - aff
+      - arrays
+      - assert
+      - console
+      - control
+      - foldable-traversable
+      - node-event-emitter
+      - node-process
+      - refs
+      - st
+      - tailrec
+
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    aff:
+      path: "../gopurs-aff"
+    arrays:
+      path: "../gopurs-arrays"
+    assert:
+      path: "../gopurs-assert"
+    avar:
+      path: "../gopurs-avar"
+    console:
+      path: "../gopurs-console"
+    datetime:
+      path: "../gopurs-datetime"
+    effect:
+      path: "../gopurs-effect"
+    enums:
+      path: "../gopurs-enums"
+    exceptions:
+      path: "../gopurs-exceptions"
+    foldable-traversable:
+      path: "../gopurs-foldable-traversable"
+    foreign:
+      path: "../gopurs-foreign"
+    foreign-object:
+      path: "../gopurs-foreign-object"
+    free:
+      path: "../gopurs-free"
+    functions:
+      path: "../gopurs-functions"
+    integers:
+      path: "../gopurs-integers"
+    js-date:
+      path: "../gopurs-js-date"
+    lazy:
+      path: "../gopurs-lazy"
+    node-buffer:
+      path: "../gopurs-node-buffer"
+    node-event-emitter:
+      path: "../gopurs-node-event-emitter"
+    node-path:
+      path: "../gopurs-node-path"
+    node-process:
+      path: "../gopurs-node-process"
+    node-streams:
+      path: "../gopurs-node-streams"
+    now:
+      path: "../gopurs-now"
+    nullable:
+      path: "../gopurs-nullable"
+    numbers:
+      path: "../gopurs-numbers"
+    ordered-collections:
+      path: "../gopurs-ordered-collections"
+    partial:
+      path: "../gopurs-partial"
+    prelude:
+      path: "../gopurs-prelude"
+    refs:
+      path: "../gopurs-refs"
+    st:
+      path: "../gopurs-st"
+    strings:
+      path: "../gopurs-strings"
+    unfoldable:
+      path: "../gopurs-unfoldable"
+    unsafe-coerce:
+      path: "../gopurs-unsafe-coerce"

@@ -1,4 +1,4 @@
-package Node_FS_Async
+package async
 
 import (
 	"errors"
